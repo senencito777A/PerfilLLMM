@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Crea un perfil sencillo y guárdalo en este navegador.">
+    <title>Mi perfil</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="app-miercoles.js" defer></script>
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <p class="ceja">PERFIL PERSONAL</p>
+            <h1>Mi perfil</h1>
+            <p>Edita tu información y guarda los cambios en este navegador.</p>
+        </header>
+
+        <div class="columnas">
+            <section class="panel" aria-labelledby="titulo-formulario">
+                <h2 id="titulo-formulario">Tus datos</h2>
+                <form id="formulario-perfil">
+                    <label for="nombre">Nombre visible</label>
+                    <input id="nombre" name="nombre" type="text" minlength="2" maxlength="40" autocomplete="nickname" required>
+
+                    <label for="estudios">Estudios o profesión</label>
+                    <input id="estudios" name="estudios" type="text" maxlength="60" required>
+
+                    <fieldset>
+                        <legend>Intereses</legend>
+                        <div class="opciones">
+                            <label><input type="checkbox" name="intereses" value="Tecnología"> Tecnología</label>
+                            <label><input type="checkbox" name="intereses" value="Música"> Música</label>
+                            <label><input type="checkbox" name="intereses" value="Deporte"> Deporte</label>
+                            <label><input type="checkbox" name="intereses" value="Lectura"> Lectura</label>
+                        </div>
+                    </fieldset>
+
+                    <label for="presentacion">Breve presentación</label>
+                    <textarea id="presentacion" name="presentacion" rows="4" maxlength="160" placeholder="¿Qué te gusta hacer?"></textarea>
+                    <p class="ayuda">Máximo 160 caracteres.</p>
+
+                    <div class="acciones">
+                        <button class="boton boton--primario" type="submit">Guardar perfil</button>
+                        <button id="borrar-perfil" class="boton boton--secundario" type="button">Borrar perfil</button>
+                    </div>
+                </form>
+                <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="panel panel--vista" aria-labelledby="titulo-vista">
+                <h2 id="titulo-vista">Vista previa</h2>
+                <p id="perfil-vacio" class="perfil-vacio">Completa el formulario y guarda tu perfil para verlo aquí.</p>
+                <article id="tarjeta-perfil" class="tarjeta-perfil" hidden>
+                    <div id="inicial" class="inicial" aria-hidden="true"></div>
+                    <h3 id="nombre-perfil"></h3>
+                    <p id="estudios-perfil" class="estudios-perfil"></p>
+                    <h4>Intereses</h4>
+                    <ul id="lista-intereses" class="lista-intereses"></ul>
+                    <p id="sin-intereses" class="ayuda" hidden>Sin intereses seleccionados.</p>
+                    <p id="presentacion-perfil" class="presentacion-perfil"></p>
+                </article>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
